@@ -12,7 +12,7 @@
 // const verifyRecaptcha = async (token) => {
 //     const response = await axios.post(`https://www.google.com/recaptcha/api/siteverify`, null, {
 //       params: {
-//         secret: "6Lcd4sIqAAAAAO2UJeHr1t5om4f8nd-lkD_zfR9v",
+//         secret: process.env.RECAPTCHA_SECRET,
 //         response: token,
 //       },
 //     });
@@ -99,7 +99,7 @@ function comparePassword(password, storedSalt, storedHash) {
 const verifyRecaptcha = async (token) => {
     const response = await axios.post(`https://www.google.com/recaptcha/api/siteverify`, null, {
       params: {
-        secret: "6Lcd4sIqAAAAAO2UJeHr1t5om4f8nd-lkD_zfR9v",
+        secret: process.env.RECAPTCHA_SECRET,
         response: token,
       },
     });
@@ -118,8 +118,7 @@ const authenticateUser = async (req, res) => {
     if (!/^[\w-]+(\.[\w-]+)*@(students|research)\.iiit\.ac\.in$/.test(email)) {
         return res.status(400).json({ code: '4042', msg: 'Invalid IIIT email address' });
     }
-
-    if(!verifyRecaptcha(recaptcha_token)) {
+        if(!(await verifyRecaptcha(recaptcha_token))) {
         return res.status(400).json({code: '4043', msg: "Google didn't verify!"});
     } 
 

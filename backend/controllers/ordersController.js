@@ -29,6 +29,10 @@ function compareOtp(otp, storedSalt, storedHash) {
 const cancelOrder = async (req, res) => {
     try {
         const order = await orderModel.findById(req.params.order_id);
+        const me = typeof req.user === 'string' ? JSON.parse(req.user) : req.user;
+        const mine = order && (String(order.buyerID) === String(me._id) ||
+            order.sellers.some(s => String(s.sellerID) === String(me._id)));
+        if (!mine) return res.status(403).json({ error: 'Unauthorized to cancel this order.' });
         order.status = 'cancelled';
         await order.save();
 

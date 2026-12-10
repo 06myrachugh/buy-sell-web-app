@@ -1,10 +1,11 @@
+require("dotenv").config();
 const mongoose = require("mongoose");
 const User = require("../models/userModel");
 const Cart = require("../models/cartModel");
 const crypto = require("crypto");
 
 mongoose
-  .connect("mongodb+srv://aryan:mongodb@buysellapp.mcylj.mongodb.net/?retryWrites=true&w=majority&appName=BuySellApp")
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("Connected to MongoDB"))
   .catch((err) => console.error("Error connecting to MongoDB:", err));
 

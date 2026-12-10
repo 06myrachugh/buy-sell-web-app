@@ -152,6 +152,7 @@ GOOGLE_API_KEY=your-google-ai-api-key
 CLOUDINARY_CLOUD_NAME=your-cloudinary-name
 CLOUDINARY_API_KEY=your-cloudinary-key
 CLOUDINARY_API_SECRET=your-cloudinary-secret
+RECAPTCHA_SECRET=your-recaptcha-secret-key
 PORT=4000
 ```
 

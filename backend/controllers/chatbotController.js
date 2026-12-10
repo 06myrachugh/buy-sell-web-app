@@ -13,7 +13,9 @@ const talkbot = async (req, res) => {
 
     try {
         const { message, isNewSession } = req.body;
-        const userId = req.headers.user_data ? JSON.parse(req.headers.user_data).id : 'anonymous';
+        // the user object carries _id, not id: with .id everyone shared one chat history
+        const me = typeof req.user === 'string' ? JSON.parse(req.user) : req.user;
+        const userId = String(me._id);
         
         // Clear existing session if this is a new conversation
         if (isNewSession) {

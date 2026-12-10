@@ -16,7 +16,11 @@ const authenticate = (req, res, next) => {
     // }else if (req.method == 'POST') {
     req.user = JSON.parse(userData);
     // }
-    // console.log(userData);
+    // the header is only a claim: it must name the same user as the signed token
+    const claimed = typeof req.user === 'string' ? JSON.parse(req.user) : req.user;
+    if (!claimed || String(claimed._id) !== String(decoded.user.id)) {
+      return res.status(401).json({ message: 'Token does not match user' });
+    }
     next();
   } catch (error) {
     res.status(401).json({ message: 'Invalid token' });
